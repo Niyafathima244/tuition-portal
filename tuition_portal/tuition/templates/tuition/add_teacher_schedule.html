@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Teacher Schedule</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #F3EEE6;
+            color: #211C19;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* BACK LINK */
+
+        .back {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: #655B54;
+            text-decoration: none;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: 0.3s ease;
+        }
+
+        .back:hover {
+            color: #211C19;
+            letter-spacing: 1px;
+        }
+
+        /* MAIN HEADING */
+
+        h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 36px;
+            font-weight: normal;
+            color: #211C19;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h2::before {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #211C19;
+            margin: 0 auto 25px auto;
+        }
+
+        /* FORM BOX */
+
+        .form-box,
+        .table-box {
+            background-color: #E8DED3;
+            padding: 35px;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 20px rgba(33, 28, 25, 0.06);
+            transition: 0.3s ease;
+        }
+
+        .form-box:hover,
+        .table-box:hover {
+            box-shadow: 0 9px 25px rgba(33, 28, 25, 0.09);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #211C19;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+            background-color: #F3EEE6;
+            color: #211C19;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: #9A8878;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #211C19;
+            box-shadow: 0 0 0 2px #C7B39D;
+            background-color: #FFFFFF;
+        }
+
+        input::placeholder {
+            color: #8A7C70;
+        }
+
+        /* BUTTON */
+
+        button {
+            margin-top: 25px;
+            padding: 14px 30px;
+            background-color: #211C19;
+            color: #F3EEE6;
+            border: 1px solid #211C19;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #F3EEE6;
+            color: #211C19;
+            border-color: #211C19;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* TABLE */
+
+        .table-box h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .table-box h2::before {
+            width: 45px;
+            height: 2px;
+            margin-bottom: 18px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 850px;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #C7B39D;
+            text-align: left;
+        }
+
+        th {
+            background-color: #211C19;
+            color: #F3EEE6;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        td {
+            background-color: #F3EEE6;
+            color: #3D3530;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #E8DED3;
+        }
+
+        tr:hover td {
+            background-color: #DED3C7;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 25px 15px;
+            }
+
+            .container {
+                width: 100%;
+            }
+
+            .back {
+                margin-bottom: 25px;
+                font-size: 12px;
+            }
+
+            h2 {
+                font-size: 30px;
+                margin-bottom: 25px;
+            }
+
+            h2::before {
+                width: 50px;
+                margin-bottom: 20px;
+            }
+
+            .form-box,
+            .table-box {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            label {
+                font-size: 12px;
+            }
+
+            input,
+            select {
+                padding: 12px 13px;
+                font-size: 14px;
+            }
+
+            button {
+                width: 100%;
+                padding: 13px;
+                font-size: 12px;
+            }
+
+            .table-box h2 {
+                font-size: 26px;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 850px;
+            }
+
+            th,
+            td {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+
+        /* VERY SMALL DEVICES */
+
+        @media (max-width: 380px) {
+
+            body {
+                padding: 20px 10px;
+            }
+
+            .form-box,
+            .table-box {
+                padding: 22px 15px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            .table-box h2 {
+                font-size: 23px;
+            }
+
+            .back {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'admin_home' %}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <h2>Add Teacher Schedule</h2>
+
+    <div class="form-box">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Select Teacher</label>
+                    <select name="teacher" required>
+                        <option value="">Select Teacher</option>
+
+                        {% for teacher in teachers %}
+                        <option value="{{ teacher.teacher_id }}">
+                            {{ teacher.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Day</label>
+                    <select name="day" required>
+                        <option value="">Select Day</option>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Class Name</label>
+                    <input type="text" name="class_name" required>
+                </div>
+
+                <div>
+                    <label>Subject</label>
+                    <input type="text" name="subject" required>
+                </div>
+
+                <div>
+                    <label>Start Time</label>
+                    <input type="time" name="start_time" required>
+                </div>
+
+                <div>
+                    <label>End Time</label>
+                    <input type="time" name="end_time" required>
+                </div>
+
+                <div>
+                    <label>Room</label>
+                    <input type="text" name="room" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Add Schedule</button>
+
+        </form>
+
+    </div>
+
+    <div class="table-box">
+
+        <h2>Teacher Schedules</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Teacher</th>
+                        <th>Day</th>
+                        <th>Class</th>
+                        <th>Subject</th>
+                        <th>Start</th>
+                        <th>End</th>
+                        <th>Room</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in schedules %}
+
+                    <tr>
+                        <td>{{ item.teacher.name }}</td>
+                        <td>{{ item.day }}</td>
+                        <td>{{ item.class_name }}</td>
+                        <td>{{ item.subject }}</td>
+                        <td>{{ item.start_time|time:"h:i A" }}</td>
+                        <td>{{ item.end_time|time:"h:i A" }}</td>
+                        <td>{{ item.room }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7" style="text-align:center;">
+                            No schedules added yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile</title>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #F3EEE6;
+        color: #211C19;
+        min-height: 100vh;
+    }
+
+    /* Navigation */
+
+    nav {
+        background-color: #211C19;
+        color: #F3EEE6;
+        padding: 22px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #9A8878;
+    }
+
+    nav h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 25px;
+        font-weight: normal;
+        letter-spacing: 0.5px;
+    }
+
+    nav a {
+        color: #F3EEE6;
+        text-decoration: none;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s ease;
+    }
+
+    nav a:hover {
+        color: #C7B39D;
+    }
+
+    /* Main Container */
+
+    .container {
+        width: 90%;
+        max-width: 750px;
+        margin: 55px auto;
+    }
+
+    /* Heading */
+
+    h1 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 38px;
+        font-weight: normal;
+        color: #211C19;
+        letter-spacing: 0.5px;
+    }
+
+    h1::before {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: #211C19;
+        margin: 0 auto 25px auto;
+    }
+
+    /* Profile Card */
+
+    .profile-box {
+        background-color: #E8DED3;
+        border: 1px solid #B9AA9B;
+        border-radius: 0;
+        padding: 35px 40px;
+        position: relative;
+        box-shadow: 0 8px 22px rgba(33, 28, 25, 0.08);
+        transition: 0.3s ease;
+    }
+
+    .profile-box:hover {
+        box-shadow: 0 12px 28px rgba(33, 28, 25, 0.14);
+    }
+
+    .profile-box::before {
+        content: "STUDENT INFORMATION";
+        display: block;
+        color: #9A8878;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 25px;
+    }
+
+    .detail {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 18px 10px;
+        border-bottom: 1px solid #C7B39D;
+        transition: 0.3s ease;
+    }
+
+    .detail:hover {
+        background-color: #DED3C7;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .detail:last-child {
+        border-bottom: none;
+    }
+
+    .label {
+        font-size: 12px;
+        font-weight: bold;
+        color: #211C19;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        min-width: 130px;
+    }
+
+    .detail span:last-child {
+        color: #655B54;
+        font-size: 14px;
+        text-align: right;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    /* Empty Message */
+
+    .empty {
+        text-align: center;
+        padding: 25px;
+        color: #655B54;
+        font-size: 14px;
+        font-style: italic;
+    }
+
+    /* Back Button */
+
+    .back {
+        display: block;
+        width: fit-content;
+        margin: 30px auto 0;
+        padding: 13px 28px;
+        background-color: #211C19;
+        color: #F3EEE6;
+        text-decoration: none;
+        border: 1px solid #211C19;
+        border-radius: 0;
+        font-size: 13px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s ease;
+    }
+
+    .back:hover {
+        background-color: #F3EEE6;
+        color: #211C19;
+        transform: translateY(-2px);
+    }
+
+    .back:active {
+        transform: translateY(0);
+    }
+
+    /* Footer */
+
+    .footer {
+        background-color: #211C19;
+        color: #C7B39D;
+        padding: 22px;
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: 1px;
+        margin-top: 70px;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+
+        nav {
+            padding: 22px 30px;
+        }
+
+        .container {
+            width: 85%;
+            margin: 45px auto;
+        }
+
+        h1 {
+            font-size: 34px;
+        }
+
+        .profile-box {
+            padding: 30px;
+        }
+
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 650px) {
+
+        nav {
+            padding: 20px;
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        nav h2 {
+            font-size: 22px;
+        }
+
+        nav a {
+            font-size: 12px;
+        }
+
+        .container {
+            width: 92%;
+            margin: 40px auto;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        h1::before {
+            margin-bottom: 20px;
+        }
+
+        .profile-box {
+            padding: 25px 20px;
+        }
+
+        .profile-box::before {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .detail {
+            gap: 12px;
+            padding: 16px 5px;
+        }
+
+        .label {
+            min-width: 105px;
+            font-size: 11px;
+        }
+
+        .detail span:last-child {
+            font-size: 13px;
+        }
+
+        .back {
+            width: 100%;
+            text-align: center;
+        }
+
+        .footer {
+            margin-top: 45px;
+            padding: 20px 12px;
+            font-size: 11px;
+        }
+
+    }
+
+    /* SMALL MOBILE */
+
+    @media (max-width: 380px) {
+
+        nav {
+            padding: 17px;
+        }
+
+        nav h2 {
+            font-size: 20px;
+        }
+
+        .container {
+            width: 94%;
+            margin: 30px auto;
+        }
+
+        h1 {
+            font-size: 27px;
+        }
+
+        .profile-box {
+            padding: 22px 15px;
+        }
+
+        .profile-box::before {
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .detail {
+            gap: 8px;
+            padding: 14px 3px;
+        }
+
+        .label {
+            min-width: 95px;
+            font-size: 10px;
+        }
+
+        .detail span:last-child {
+            font-size: 12px;
+        }
+
+        .back {
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .footer {
+            font-size: 10px;
+        }
+
+    }
+
+</style>
+
+</head><body><nav>
+
+    <h2>Student Module</h2>
+
+    <a href="{% url 'student_home' %}">
+        Back to Student Page
+    </a>
+
+</nav>
+
+<div class="container">
+
+    <h1>My Profile</h1>
+
+    <div class="profile-box">
+
+        {% if student %}
+
+        <div class="detail">
+
+            <span class="label">Student ID</span>
+
+            <span>{{ student.student_id }}</span>
+
+        </div>
+
+        <div class="detail">
+
+            <span class="label">Name</span>
+
+            <span>{{ student.name }}</span>
+
+        </div>
+
+        <div class="detail">
+
+            <span class="label">Email</span>
+
+            <span>{{ student.email }}</span>
+
+        </div>
+
+        <div class="detail">
+
+            <span class="label">Phone</span>
+
+            <span>{{ student.phone }}</span>
+
+        </div>
+
+        <div class="detail">
+
+            <span class="label">Address</span>
+
+            <span>{{ student.address }}</span>
+
+        </div>
+
+        <div class="detail">
+
+            <span class="label">Date of Birth</span>
+
+            <span>{{ student.date_of_birth }}</span>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            Student details not available.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    <a href="{% url 'student_home' %}" class="back">
+        ← Back
+    </a>
+
+</div>
+
+<div class="footer">
+    TUITION MANAGEMENT SYSTEM &copy; 2026
+</div>
+
+</body></html>

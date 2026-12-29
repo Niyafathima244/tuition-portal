@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Students</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #F3EEE6;
+            color: #211C19;
+            padding: 40px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .form-box,
+        .table-box {
+            background-color: #E8DED3;
+            padding: 35px;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+            margin-bottom: 30px;
+
+            box-shadow: 0 8px 20px rgba(33, 28, 25, 0.08);
+
+            transition: 0.3s ease;
+        }
+
+        .form-box:hover,
+        .table-box:hover {
+            box-shadow: 0 12px 25px rgba(33, 28, 25, 0.12);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 35px;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 38px;
+            font-weight: normal;
+
+            color: #211C19;
+
+            letter-spacing: 0.5px;
+        }
+
+        h2::before {
+            content: "";
+
+            display: block;
+
+            width: 60px;
+            height: 3px;
+
+            background-color: #211C19;
+
+            margin: 0 auto 25px auto;
+        }
+
+        h3 {
+            margin-bottom: 25px;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 28px;
+            font-weight: normal;
+
+            color: #211C19;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            color: #211C19;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+
+            padding: 13px 15px;
+
+            border: 1px solid #B9AA9B;
+
+            border-radius: 0;
+
+            background-color: #F3EEE6;
+
+            color: #211C19;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.3s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #8A7C70;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        input:hover,
+        textarea:hover {
+            border-color: #9A8878;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #211C19;
+
+            box-shadow: 0 0 0 2px #C7B39D;
+
+            background-color: #FFFFFF;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 14px;
+
+            background-color: #211C19;
+
+            color: #F3EEE6;
+
+            border: 1px solid #211C19;
+
+            border-radius: 0;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #F3EEE6;
+
+            color: #211C19;
+
+            border-color: #211C19;
+
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            min-width: 1000px;
+
+            border-collapse: collapse;
+
+            border: 1px solid #B9AA9B;
+        }
+
+        th,
+        td {
+            padding: 15px;
+
+            border-bottom: 1px solid #C7B39D;
+
+            text-align: center;
+        }
+
+        th {
+            background-color: #211C19;
+
+            color: #F3EEE6;
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+        }
+
+        td {
+            background-color: #F3EEE6;
+
+            color: #3D3530;
+
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #E8DED3;
+        }
+
+        tr:hover td {
+            background-color: #DED3C7;
+        }
+
+        /* ACTION BUTTONS */
+
+        .edit,
+        .delete {
+            display: inline-block;
+
+            padding: 8px 14px;
+
+            text-decoration: none;
+
+            border: 1px solid #211C19;
+
+            border-radius: 0;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+
+            transition: 0.3s ease;
+        }
+
+        .edit {
+            background-color: #211C19;
+
+            color: #F3EEE6;
+
+            margin-right: 5px;
+        }
+
+        .delete {
+            background-color: #9A8878;
+
+            color: #F3EEE6;
+
+            border-color: #9A8878;
+        }
+
+        .edit:hover {
+            background-color: #F3EEE6;
+
+            color: #211C19;
+
+            transform: translateY(-1px);
+        }
+
+        .delete:hover {
+            background-color: #211C19;
+
+            color: #F3EEE6;
+
+            border-color: #211C19;
+
+            transform: translateY(-1px);
+        }
+
+        .edit:active,
+        .delete:active {
+            transform: translateY(0);
+        }
+
+        /* BACK BUTTON */
+
+        .back {
+            display: block;
+
+            width: 220px;
+
+            margin: 25px auto;
+
+            padding: 13px;
+
+            text-align: center;
+
+            background-color: #211C19;
+
+            color: #F3EEE6;
+
+            text-decoration: none;
+
+            border: 1px solid #211C19;
+
+            border-radius: 0;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            transition: 0.3s ease;
+        }
+
+        .back:hover {
+            background-color: #F3EEE6;
+
+            color: #211C19;
+
+            transform: translateY(-2px);
+        }
+
+        .back:active {
+            transform: translateY(0);
+        }
+
+        .no-data {
+            text-align: center;
+
+            padding: 30px;
+
+            color: #655B54;
+
+            font-style: italic;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+
+            body {
+                padding: 30px 20px;
+            }
+
+            .container {
+                width: 96%;
+            }
+
+            .form-box,
+            .table-box {
+                padding: 30px;
+            }
+
+            h2 {
+                font-size: 34px;
+            }
+
+            h3 {
+                font-size: 26px;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 20px 15px;
+            }
+
+            .container {
+                width: 100%;
+            }
+
+            .form-box,
+            .table-box {
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 30px;
+
+                margin-bottom: 30px;
+            }
+
+            h2::before {
+                width: 50px;
+
+                margin-bottom: 20px;
+            }
+
+            h3 {
+                font-size: 25px;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 1000px;
+            }
+
+            .back {
+                width: 100%;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 380px) {
+
+            body {
+                padding: 18px 12px;
+            }
+
+            .form-box,
+            .table-box {
+                padding: 22px 15px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            label {
+                font-size: 12px;
+            }
+
+            input,
+            textarea {
+                padding: 11px 12px;
+
+                font-size: 13px;
+            }
+
+            textarea {
+                height: 90px;
+            }
+
+            button {
+                padding: 12px;
+
+                font-size: 12px;
+
+                letter-spacing: 1px;
+            }
+
+            table {
+                min-width: 950px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+
+                font-size: 12px;
+            }
+
+            .edit,
+            .delete {
+                padding: 7px 11px;
+
+                font-size: 11px;
+            }
+
+            .back {
+                padding: 12px 18px;
+
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Add Student -->
+
+    <div class="form-box">
+
+        <h2>Manage Students</h2>
+
+        <h3>Add Student</h3>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="name">
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter student name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="phone">
+                    Phone
+                </label>
+
+                <input
+                    type="text"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="address">
+                    Address
+                </label>
+
+                <textarea
+                    id="address"
+                    name="address"
+                    placeholder="Enter address"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="date_of_birth">
+                    Date of Birth
+                </label>
+
+                <input
+                    type="date"
+                    id="date_of_birth"
+                    name="date_of_birth"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter student username"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter student password"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit">
+                Add Student
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Student List -->
+
+    <div class="table-box">
+
+        <h3>Student List</h3>
+
+        {% if students %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Date of Birth</th>
+                        <th>Username</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+
+                        <td>
+                            {{ student.student_id }}
+                        </td>
+
+                        <td>
+                            {{ student.name }}
+                        </td>
+
+                        <td>
+                            {{ student.email }}
+                        </td>
+
+                        <td>
+                            {{ student.phone }}
+                        </td>
+
+                        <td>
+                            {{ student.address }}
+                        </td>
+
+                        <td>
+                            {{ student.date_of_birth }}
+                        </td>
+
+                        <td>
+                            {{ student.username|default:"Not set" }}
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{% url 'edit_student' student.student_id %}"
+                                class="edit"
+                            >
+                                Edit
+                            </a>
+
+                            <a
+                                href="{% url 'delete_student' student.student_id %}"
+                                class="delete"
+                                onclick="return confirm('Are you sure you want to delete this student?');"
+                            >
+                                Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="no-data">
+            No students found.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <a
+        href="{% url 'admin_home' %}"
+        class="back"
+    >
+        ← Back to Admin Home
+    </a>
+
+</div>
+
+</body>
+
+</html>

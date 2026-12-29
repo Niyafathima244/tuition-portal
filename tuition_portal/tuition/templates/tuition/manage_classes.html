@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Classes</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #F3EEE6;
+            color: #211C19;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 38px;
+            font-weight: normal;
+            color: #211C19;
+            letter-spacing: 0.5px;
+        }
+
+        h1::before {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #211C19;
+            margin: 0 auto 25px auto;
+        }
+
+        .box {
+            background-color: #E8DED3;
+            color: #211C19;
+            padding: 35px;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+            margin-bottom: 30px;
+            overflow-x: auto;
+
+            box-shadow: 0 8px 20px rgba(33, 28, 25, 0.08);
+
+            transition: 0.3s ease;
+        }
+
+        .box:hover {
+            box-shadow: 0 12px 25px rgba(33, 28, 25, 0.12);
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 28px;
+            font-weight: normal;
+            color: #211C19;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #211C19;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 22px;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+            background-color: #F3EEE6;
+            color: #211C19;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input::placeholder {
+            color: #8A7C70;
+        }
+
+        input:hover,
+        select:hover {
+            border-color: #9A8878;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #211C19;
+            box-shadow: 0 0 0 2px #C7B39D;
+            background-color: #FFFFFF;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #211C19;
+            color: #F3EEE6;
+            border: 1px solid #211C19;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #F3EEE6;
+            color: #211C19;
+            border-color: #211C19;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 600px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #C7B39D;
+        }
+
+        th {
+            background-color: #211C19;
+            color: #F3EEE6;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        td {
+            background-color: #F3EEE6;
+            color: #3D3530;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #E8DED3;
+        }
+
+        tr:hover td {
+            background-color: #DED3C7;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #655B54;
+            font-style: italic;
+        }
+
+        /* BACK BUTTON */
+
+        .back {
+            display: inline-block;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            padding: 13px 25px;
+            background-color: #211C19;
+            color: #F3EEE6;
+            text-decoration: none;
+            border: 1px solid #211C19;
+            border-radius: 0;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .back:hover {
+            background-color: #F3EEE6;
+            color: #211C19;
+            transform: translateY(-2px);
+        }
+
+        .back:active {
+            transform: translateY(0);
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+
+            body {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 34px;
+                margin-bottom: 35px;
+            }
+
+            .box {
+                padding: 30px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 30px;
+                margin-bottom: 30px;
+            }
+
+            h1::before {
+                width: 50px;
+                margin-bottom: 20px;
+            }
+
+            .box {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+
+            h2 {
+                font-size: 25px;
+                margin-bottom: 22px;
+            }
+
+            label {
+                font-size: 12px;
+            }
+
+            input,
+            select {
+                padding: 12px;
+                font-size: 14px;
+                margin-bottom: 18px;
+            }
+
+            button {
+                padding: 13px;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 550px;
+            }
+
+            th,
+            td {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .back {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 380px) {
+
+            body {
+                padding: 18px 12px;
+            }
+
+            h1 {
+                font-size: 26px;
+                margin-bottom: 25px;
+            }
+
+            .box {
+                padding: 22px 15px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            input,
+            select {
+                padding: 11px;
+                font-size: 13px;
+            }
+
+            button {
+                font-size: 12px;
+                letter-spacing: 1px;
+            }
+
+            table {
+                min-width: 520px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .back {
+                padding: 12px 18px;
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Manage Tuition Classes</h1>
+
+    <div class="box">
+
+        <h2>Add New Class</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Class Name</label>
+            <input
+                type="text"
+                name="class_name"
+                placeholder="Enter class name"
+                required
+            >
+
+            <label>Subject</label>
+            <input
+                type="text"
+                name="subject"
+                placeholder="Enter subject"
+                required
+            >
+
+            <label>Select Teacher</label>
+
+            <select name="teacher" required>
+                <option value="">-- Select Teacher --</option>
+
+                {% for teacher in teachers %}
+                    <option value="{{ teacher.teacher_id }}">
+                        {{ teacher.name }} - {{ teacher.subject }}
+                    </option>
+                {% empty %}
+                    <option value="" disabled>
+                        No teachers registered
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Add Class</button>
+
+        </form>
+
+    </div>
+
+    <div class="box">
+
+        <h2>Available Classes</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Class Name</th>
+                        <th>Subject</th>
+                        <th>Assigned Teacher</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in classes %}
+
+                    <tr>
+                        <td>{{ item.class_name }}</td>
+                        <td>{{ item.subject }}</td>
+                        <td>{{ item.teacher.name }}</td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="3" class="empty">
+                            No classes added yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <a href="{% url 'admin_home' %}" class="back">
+        ← Back to Admin Home
+    </a>
+
+</div>
+
+</body>
+</html>

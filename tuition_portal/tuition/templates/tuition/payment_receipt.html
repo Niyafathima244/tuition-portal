@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Receipt</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #F3EEE6;
+            color: #211C19;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .receipt {
+            width: 600px;
+            max-width: 100%;
+            margin: 40px auto;
+            padding: 45px;
+            background-color: #E8DED3;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+
+            box-shadow: 0 10px 25px rgba(33, 28, 25, 0.09);
+            transition: 0.3s ease;
+        }
+
+        .receipt:hover {
+            box-shadow: 0 14px 32px rgba(33, 28, 25, 0.13);
+        }
+
+        .receipt::before {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #211C19;
+            margin: 0 auto 25px auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 36px;
+            font-weight: normal;
+            color: #211C19;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #655B54;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .details {
+            border-top: 1px solid #B9AA9B;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 5px;
+            border-bottom: 1px solid #C7B39D;
+            color: #3D3530;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .detail:hover {
+            background-color: #DED3C7;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #211C19;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-size: 12px;
+        }
+
+        .detail span:last-child {
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 13px 25px;
+            margin: 5px;
+            background-color: #211C19;
+            color: #F3EEE6;
+            text-decoration: none;
+            border: 1px solid #211C19;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #F3EEE6;
+            color: #211C19;
+            border-color: #211C19;
+            transform: translateY(-2px);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+
+        /* =========================================
+           TABLET
+           ========================================= */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 30px 15px;
+            }
+
+            .receipt {
+                margin: 30px auto;
+                padding: 38px 30px;
+            }
+
+            h1 {
+                font-size: 33px;
+            }
+
+        }
+
+
+        /* =========================================
+           MOBILE
+           ========================================= */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .receipt {
+                width: 100%;
+                margin: 25px auto;
+                padding: 30px 20px;
+            }
+
+            .receipt::before {
+                width: 48px;
+                height: 2px;
+                margin-bottom: 18px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .subtitle {
+                margin-bottom: 28px;
+                font-size: 13px;
+            }
+
+            .detail {
+                padding: 14px 0;
+                gap: 12px;
+                font-size: 13px;
+            }
+
+            .label {
+                font-size: 11px;
+            }
+
+            .buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                margin-top: 28px;
+            }
+
+            .button {
+                width: 100%;
+                margin: 0;
+                text-align: center;
+            }
+
+        }
+
+
+        /* =========================================
+           SMALL MOBILE
+           ========================================= */
+
+        @media (max-width: 380px) {
+
+            body {
+                padding: 15px 10px;
+            }
+
+            .receipt {
+                padding: 24px 14px;
+                margin: 15px auto;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+                margin-bottom: 22px;
+            }
+
+            .detail {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+                padding: 13px 0;
+            }
+
+            .detail span:last-child {
+                text-align: left;
+            }
+
+            .label {
+                font-size: 10px;
+            }
+
+            .button {
+                padding: 12px;
+                font-size: 12px;
+            }
+
+        }
+
+
+        /* =========================================
+           PRINT
+           ========================================= */
+
+        @media print {
+
+            body {
+                background-color: white;
+                padding: 0;
+            }
+
+            .receipt {
+                width: 600px;
+                max-width: 100%;
+                margin: 0 auto;
+                border: 1px solid #211C19;
+                background-color: white;
+                box-shadow: none;
+            }
+
+            .buttons {
+                display: none;
+            }
+
+            .detail:hover {
+                background-color: transparent;
+                padding-left: 5px;
+                padding-right: 5px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="receipt">
+
+        <h1>Payment Receipt</h1>
+
+        <p class="subtitle">
+            Tuition Management System
+        </p>
+
+        <div class="details">
+
+            <div class="detail">
+                <span class="label">Student ID</span>
+                <span>{{ fee.student.student_id }}</span>
+            </div>
+
+            <div class="detail">
+                <span class="label">Student Name</span>
+                <span>{{ fee.student.name }}</span>
+            </div>
+
+            <div class="detail">
+                <span class="label">Month</span>
+                <span>{{ fee.month }}</span>
+            </div>
+
+            <div class="detail">
+                <span class="label">Amount</span>
+                <span>₹{{ fee.amount }}</span>
+            </div>
+
+            <div class="detail">
+                <span class="label">Payment Date</span>
+                <span>{{ fee.payment_date|default:"-" }}</span>
+            </div>
+
+            <div class="detail">
+                <span class="label">Status</span>
+                <span>{{ fee.status }}</span>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button
+                type="button"
+                class="button"
+                onclick="window.print()">
+                Print Receipt
+            </button>
+
+            <a
+                href="{% url 'manage_fees' %}"
+                class="button">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

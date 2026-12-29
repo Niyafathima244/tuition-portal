@@ -1,0 +1,319 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(243, 238, 230, 0.25),
+                    rgba(243, 238, 230, 0.25)
+                ),
+                url("{% static 'images/login-bg.jpg' %}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            color: #211C19;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .login-box {
+            width: 400px;
+            padding: 45px 40px;
+            background-color: #E8DED3;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(33, 28, 25, 0.12);
+            transition: 0.3s ease;
+        }
+
+        .login-box:hover {
+            box-shadow: 0 14px 35px rgba(33, 28, 25, 0.16);
+        }
+
+        .login-box::before {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #211C19;
+            margin: 0 auto 25px auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 12px;
+            color: #211C19;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 34px;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #655B54;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #211C19;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 22px;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+            background-color: #F3EEE6;
+            color: #211C19;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input:hover {
+            border-color: #9A8878;
+        }
+
+        input:focus {
+            border-color: #211C19;
+            box-shadow: 0 0 0 2px #C7B39D;
+            background-color: #FFFFFF;
+        }
+
+        input::placeholder {
+            color: #8A7C70;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #211C19;
+            color: #F3EEE6;
+            border: 1px solid #211C19;
+            border-radius: 0;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #F3EEE6;
+            color: #211C19;
+            border-color: #211C19;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #7A4038;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+            border: 1px solid #C7B39D;
+            padding: 10px;
+            background-color: #DED3C7;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #655B54;
+            text-decoration: none;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: 0.3s ease;
+        }
+
+        .back:hover {
+            color: #211C19;
+            transform: translateY(-1px);
+        }
+
+        /* TABLET */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .login-box {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 18px;
+            }
+
+            .login-box {
+                width: 100%;
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+                margin-bottom: 30px;
+            }
+
+            label {
+                font-size: 12px;
+            }
+
+            input {
+                padding: 12px 13px;
+                font-size: 14px;
+                margin-bottom: 20px;
+            }
+
+            button {
+                padding: 13px;
+            }
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 350px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .login-box {
+                padding: 30px 18px;
+            }
+
+            .login-box::before {
+                width: 50px;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+                margin-bottom: 25px;
+            }
+
+            input {
+                padding: 11px 12px;
+            }
+
+            button {
+                font-size: 12px;
+                padding: 12px;
+            }
+
+            .back {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>Admin Login</h1>
+
+        <p class="subtitle">
+            Login to manage the tuition system
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter username"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        {% if error %}
+            <p class="error">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <a href="{% url 'login' %}" class="back">
+            ← Back to Login
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Student</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #F3EEE6;
+            color: #211C19;
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 450px;
+            max-width: 100%;
+
+            background-color: #E8DED3;
+
+            padding: 45px 40px;
+
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+
+            box-shadow: 0 10px 25px rgba(33, 28, 25, 0.08);
+
+            transition: 0.3s ease;
+        }
+
+        .container:hover {
+            box-shadow: 0 12px 30px rgba(33, 28, 25, 0.12);
+        }
+
+        /* TOP DECORATIVE LINE */
+
+        .container::before {
+            content: "";
+            display: block;
+
+            width: 60px;
+            height: 3px;
+
+            background-color: #211C19;
+
+            margin: 0 auto 25px auto;
+        }
+
+        h2 {
+            text-align: center;
+
+            margin-bottom: 35px;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 34px;
+            font-weight: normal;
+
+            color: #211C19;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            color: #211C19;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+
+            padding: 13px 15px;
+
+            border: 1px solid #B9AA9B;
+
+            border-radius: 0;
+
+            background-color: #F3EEE6;
+
+            color: #211C19;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.3s ease;
+        }
+
+        input:hover,
+        textarea:hover {
+            border-color: #9A8878;
+        }
+
+        textarea {
+            height: 100px;
+
+            resize: vertical;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #8A7C70;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #211C19;
+
+            box-shadow: 0 0 0 2px #C7B39D;
+
+            background-color: #FFFFFF;
+        }
+
+        button {
+            width: 100%;
+
+            padding: 14px;
+
+            background-color: #211C19;
+
+            color: #F3EEE6;
+
+            border: 1px solid #211C19;
+
+            border-radius: 0;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #F3EEE6;
+
+            color: #211C19;
+
+            border-color: #211C19;
+
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .back {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #655B54;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+
+            transition: 0.3s ease;
+        }
+
+        .back:hover {
+            color: #211C19;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 30px 20px;
+                align-items: flex-start;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 500px;
+                margin-top: 20px;
+                padding: 40px 30px;
+            }
+
+            h2 {
+                font-size: 31px;
+                margin-bottom: 30px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            input,
+            textarea {
+                font-size: 14px;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 25px 15px;
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 35px 25px;
+                margin-top: 10px;
+            }
+
+            .container::before {
+                width: 50px;
+                height: 2px;
+                margin-bottom: 20px;
+            }
+
+            h2 {
+                font-size: 28px;
+                margin-bottom: 28px;
+            }
+
+            label {
+                font-size: 12px;
+            }
+
+            input,
+            textarea {
+                padding: 12px;
+            }
+
+            textarea {
+                height: 90px;
+            }
+
+            button {
+                padding: 13px;
+            }
+
+            .back {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 350px) {
+
+            body {
+                padding: 20px 10px;
+            }
+
+            .container {
+                padding: 30px 18px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            .form-group {
+                margin-bottom: 18px;
+            }
+
+            input,
+            textarea {
+                font-size: 13px;
+            }
+
+            button {
+                font-size: 12px;
+                letter-spacing: 1px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Student</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <div class="form-group">
+
+            <label>
+                Name
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ student.name }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                value="{{ student.email }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Phone
+            </label>
+
+            <input
+                type="text"
+                name="phone"
+                value="{{ student.phone }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Address
+            </label>
+
+            <textarea
+                name="address"
+                required
+            >{{ student.address }}</textarea>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Date of Birth
+            </label>
+
+            <input
+                type="date"
+                name="date_of_birth"
+                value="{{ student.date_of_birth|date:'Y-m-d' }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Username
+            </label>
+
+            <input
+                type="text"
+                name="username"
+                value="{{ student.username }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                New Password
+            </label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter new password"
+                required
+            >
+
+        </div>
+
+
+        <button type="submit">
+            Update Student
+        </button>
+
+    </form>
+
+
+    <a
+        href="{% url 'manage_students' %}"
+        class="back"
+    >
+        ← Back to Manage Students
+    </a>
+
+</div>
+
+</body>
+
+</html>

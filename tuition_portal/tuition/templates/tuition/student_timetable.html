@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Timetable</title>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #F3EEE6;
+        color: #211C19;
+        min-height: 100vh;
+    }
+
+    /* Header */
+
+    .header {
+        background-color: #211C19;
+        color: #F3EEE6;
+        padding: 23px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #9A8878;
+    }
+
+    .header h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 25px;
+        font-weight: normal;
+        letter-spacing: 0.5px;
+    }
+
+    .back-link {
+        color: #F3EEE6;
+        text-decoration: none;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s ease;
+    }
+
+    .back-link:hover {
+        color: #C7B39D;
+    }
+
+    /* Main Container */
+
+    .container {
+        background-color: #F3EEE6;
+        min-height: calc(100vh - 80px);
+        padding: 55px 6%;
+    }
+
+    /* Title */
+
+    .title {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .title h2 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 38px;
+        font-weight: normal;
+        color: #211C19;
+        margin-bottom: 15px;
+    }
+
+    .title h2::before {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background-color: #211C19;
+        margin: 0 auto 25px;
+    }
+
+    .title p {
+        color: #655B54;
+        font-size: 15px;
+        letter-spacing: 0.3px;
+    }
+
+    /* Table */
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        background-color: #E8DED3;
+        border: 1px solid #B9AA9B;
+        box-shadow: 0 8px 22px rgba(33, 28, 25, 0.08);
+        transition: 0.3s ease;
+    }
+
+    .table-container:hover {
+        box-shadow: 0 12px 28px rgba(33, 28, 25, 0.13);
+    }
+
+    table {
+        width: 100%;
+        min-width: 900px;
+        border-collapse: collapse;
+    }
+
+    th {
+        background-color: #211C19;
+        color: #F3EEE6;
+        padding: 17px 15px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+
+    td {
+        padding: 17px 15px;
+        border-bottom: 1px solid #C7B39D;
+        color: #514840;
+        font-size: 14px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #DED3C7;
+    }
+
+    tbody tr {
+        transition: 0.3s ease;
+    }
+
+    tbody tr:hover {
+        background-color: #C7B39D;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .time {
+        font-weight: bold;
+        white-space: nowrap;
+        color: #211C19;
+    }
+
+    .empty {
+        text-align: center;
+        padding: 35px;
+        color: #655B54;
+        font-size: 14px;
+        font-style: italic;
+    }
+
+    /* Back Button */
+
+    .back-button {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 13px 28px;
+        background-color: #211C19;
+        color: #F3EEE6;
+        text-decoration: none;
+        border: 1px solid #211C19;
+        border-radius: 0;
+        font-size: 13px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s ease;
+    }
+
+    .back-button:hover {
+        background-color: #F3EEE6;
+        color: #211C19;
+        transform: translateY(-2px);
+    }
+
+    .back-button:active {
+        transform: translateY(0);
+    }
+
+    /* Footer */
+
+    .footer {
+        background-color: #211C19;
+        color: #C7B39D;
+        padding: 22px;
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 900px) {
+
+        .header {
+            padding: 22px 30px;
+        }
+
+        .container {
+            padding: 45px 4%;
+        }
+
+        .title h2 {
+            font-size: 34px;
+        }
+
+        table {
+            min-width: 850px;
+        }
+
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+
+        .header {
+            padding: 20px;
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 23px;
+        }
+
+        .back-link {
+            font-size: 11px;
+        }
+
+        .container {
+            padding: 40px 15px;
+        }
+
+        .title {
+            margin-bottom: 30px;
+        }
+
+        .title h2 {
+            font-size: 30px;
+        }
+
+        .title p {
+            font-size: 13px;
+        }
+
+        table {
+            min-width: 800px;
+        }
+
+        th {
+            padding: 15px 12px;
+            font-size: 11px;
+        }
+
+        td {
+            padding: 14px 12px;
+            font-size: 13px;
+        }
+
+        .table-container {
+            padding: 0;
+        }
+
+        .back-button {
+            width: 100%;
+            text-align: center;
+        }
+
+        .footer {
+            padding: 20px 12px;
+            font-size: 11px;
+        }
+
+    }
+
+    /* SMALL MOBILE */
+
+    @media (max-width: 380px) {
+
+        .header {
+            padding: 17px;
+        }
+
+        .header h1 {
+            font-size: 21px;
+        }
+
+        .container {
+            padding: 30px 12px;
+        }
+
+        .title h2 {
+            font-size: 27px;
+        }
+
+        .title p {
+            font-size: 12px;
+        }
+
+        table {
+            min-width: 750px;
+        }
+
+        th {
+            padding: 13px 10px;
+            font-size: 10px;
+        }
+
+        td {
+            padding: 12px 10px;
+            font-size: 12px;
+        }
+
+        .empty {
+            padding: 25px;
+            font-size: 12px;
+        }
+
+        .back-button {
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .footer {
+            font-size: 10px;
+        }
+
+    }
+
+</style>
+
+</head><body><div class="header">
+
+    <h1>Student Module</h1>
+
+    <a href="{% url 'student_home' %}" class="back-link">
+        Back to Student Page
+    </a>
+
+</div>
+
+<div class="container">
+
+    <div class="title">
+
+        <h2>My Timetable</h2>
+
+        <p>
+            Timetable for {{ student.name }}
+        </p>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Day</th>
+                    <th>Class</th>
+                    <th>Subject</th>
+                    <th>Teacher</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Room</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in schedules %}
+
+                <tr>
+
+                    <td>
+                        {{ item.day }}
+                    </td>
+
+                    <td>
+                        {{ item.class_name }}
+                    </td>
+
+                    <td>
+                        {{ item.subject }}
+                    </td>
+
+                    <td>
+                        {% if item.teacher %}
+                            {{ item.teacher.name }}
+                        {% else %}
+                            Not Assigned
+                        {% endif %}
+                    </td>
+
+                    <td class="time">
+                        {{ item.start_time }}
+                    </td>
+
+                    <td class="time">
+                        {{ item.end_time }}
+                    </td>
+
+                    <td>
+                        {{ item.room }}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No timetable has been added yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'student_home' %}" class="back-button">
+        ← Back
+    </a>
+
+</div>
+
+<div class="footer">
+    TUITION MANAGEMENT SYSTEM &copy; 2026
+</div>
+
+</body></html>

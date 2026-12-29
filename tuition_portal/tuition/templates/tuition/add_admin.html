@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Admin</title>
+
+
+    <style>
+
+        /* =========================================
+           LUXURY EDITORIAL THEME
+           ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+            background-color: #F3EEE6;
+
+            min-height: 100vh;
+
+            padding: 40px;
+
+            color: #211C19;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        /* =========================================
+           MAIN CONTAINER
+           ========================================= */
+
+        .container {
+            width: 420px;
+
+            margin: 20px auto;
+
+            background-color: #E8DED3;
+
+            padding: 45px 40px;
+
+            border: 1px solid #B9AA9B;
+
+            border-radius: 0;
+
+            box-shadow: 0 8px 25px rgba(33, 28, 25, 0.08);
+
+            position: relative;
+
+            transition: 0.3s ease;
+        }
+
+
+        .container:hover {
+            box-shadow: 0 12px 30px rgba(33, 28, 25, 0.12);
+        }
+
+
+        /* Top decorative line */
+
+        .container::before {
+            content: "";
+
+            display: block;
+
+            width: 60px;
+
+            height: 3px;
+
+            background-color: #211C19;
+
+            margin: 0 auto 25px auto;
+        }
+
+
+        /* =========================================
+           HEADING
+           ========================================= */
+
+        h2 {
+            text-align: center;
+
+            margin-bottom: 35px;
+
+            color: #211C19;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            font-size: 34px;
+
+            font-weight: normal;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================================
+           LABELS
+           ========================================= */
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            color: #211C19;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================================
+           INPUT FIELDS
+           ========================================= */
+
+        input {
+            width: 100%;
+
+            padding: 13px 15px;
+
+            margin-bottom: 22px;
+
+            border: 1px solid #B9AA9B;
+
+            border-radius: 0;
+
+            background-color: #F3EEE6;
+
+            color: #211C19;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.3s ease;
+        }
+
+
+        input:hover {
+            border-color: #9A8878;
+        }
+
+
+        input:focus {
+            border-color: #211C19;
+
+            box-shadow: 0 0 0 2px #C7B39D;
+
+            background-color: #FFFFFF;
+        }
+
+
+        input::placeholder {
+            color: #8A7C70;
+        }
+
+
+        /* =========================================
+           BUTTON
+           ========================================= */
+
+        button {
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 3px;
+
+            background-color: #211C19;
+
+            color: #F3EEE6;
+
+            border: 1px solid #211C19;
+
+            border-radius: 0;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.5px;
+
+            transition: 0.3s ease;
+        }
+
+
+        button:hover {
+            background-color: #F3EEE6;
+
+            color: #211C19;
+
+            border-color: #211C19;
+
+            transform: translateY(-2px);
+        }
+
+
+        button:active {
+            transform: translateY(0);
+        }
+
+
+        /* =========================================
+           BACK LINK
+           ========================================= */
+
+        .back {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #655B54;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .back:hover {
+            color: #211C19;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================================
+           MOBILE
+           ========================================= */
+
+        @media (max-width: 500px) {
+
+            body {
+                padding: 20px;
+
+                display: flex;
+
+                align-items: center;
+
+                justify-content: center;
+            }
+
+
+            .container {
+                width: 100%;
+
+                margin: 20px auto;
+
+                padding: 35px 25px;
+            }
+
+
+            h2 {
+                font-size: 28px;
+
+                margin-bottom: 30px;
+            }
+
+
+            label {
+                font-size: 12px;
+
+                letter-spacing: 0.8px;
+            }
+
+
+            input {
+                padding: 12px 13px;
+
+                font-size: 14px;
+
+                margin-bottom: 19px;
+            }
+
+
+            button {
+                padding: 13px;
+
+                font-size: 12px;
+            }
+
+
+            .back {
+                font-size: 12px;
+
+                margin-top: 22px;
+            }
+
+        }
+
+
+        /* =========================================
+           VERY SMALL DEVICES
+           ========================================= */
+
+        @media (max-width: 350px) {
+
+            body {
+                padding: 12px;
+            }
+
+
+            .container {
+                padding: 30px 18px;
+            }
+
+
+            h2 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <h2>
+
+        Add Admin
+
+    </h2>
+
+
+    <form method="POST">
+
+
+        {% csrf_token %}
+
+
+        <label>
+
+            Name
+
+        </label>
+
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter admin name"
+            required
+        >
+
+
+        <label>
+
+            Username
+
+        </label>
+
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter username"
+            required
+        >
+
+
+        <label>
+
+            Password
+
+        </label>
+
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            required
+        >
+
+
+        <button type="submit">
+
+            Add Admin
+
+        </button>
+
+
+    </form>
+
+
+    <a href="{% url 'admin_login' %}" class="back">
+
+        ← Back to Admin Login
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #F3EEE6;
+            color: #211C19;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 40px auto;
+            background-color: #E8DED3;
+            padding: 40px;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+
+            box-shadow: 0 8px 20px rgba(33, 28, 25, 0.08);
+            transition: 0.3s ease;
+        }
+
+        .container:hover {
+            box-shadow: 0 12px 28px rgba(33, 28, 25, 0.12);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 36px;
+            font-weight: normal;
+            color: #211C19;
+            letter-spacing: 0.5px;
+        }
+
+        h2::before {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #211C19;
+            margin: 0 auto 25px auto;
+        }
+
+        .date-box {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #F3EEE6;
+            border: 1px solid #B9AA9B;
+            transition: 0.3s ease;
+        }
+
+        .date-box:hover {
+            background-color: #DED3C7;
+        }
+
+        .date-box label {
+            margin-right: 15px;
+            color: #211C19;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="date"] {
+            padding: 11px 13px;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+            background-color: #FFFFFF;
+            color: #211C19;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input[type="date"]:hover {
+            border-color: #9A8878;
+            background-color: #F3EEE6;
+        }
+
+        input[type="date"]:focus {
+            border-color: #211C19;
+            box-shadow: 0 0 0 2px #C7B39D;
+        }
+
+        .student {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            background-color: #F3EEE6;
+            border: 1px solid #B9AA9B;
+            border-radius: 0;
+            transition: 0.3s ease;
+        }
+
+        .student:hover {
+            background-color: #DED3C7;
+            box-shadow: 0 4px 10px rgba(33, 28, 25, 0.06);
+        }
+
+        .student-name {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 18px;
+            color: #211C19;
+        }
+
+        .attendance-options {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .attendance-options label {
+            margin-right: 0;
+            color: #3D3530;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .attendance-options input[type="radio"] {
+            accent-color: #211C19;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+
+        .attendance-options label:hover {
+            color: #211C19;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background-color: #211C19;
+            color: #F3EEE6;
+            border: 1px solid #211C19;
+            border-radius: 0;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #F3EEE6;
+            color: #211C19;
+            border-color: #211C19;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .back {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            padding: 12px 25px;
+            background-color: #211C19;
+            color: #F3EEE6;
+            border: 1px solid #211C19;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .back:hover {
+            background-color: #F3EEE6;
+            color: #211C19;
+        }
+
+        .back:active {
+            transform: translateY(1px);
+        }
+
+        p {
+            text-align: center;
+            padding: 25px;
+            color: #655B54;
+            font-style: italic;
+        }
+
+
+        /* =========================================
+           TABLET
+           ========================================= */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 25px 15px;
+            }
+
+            .container {
+                width: 100%;
+                margin: 25px auto;
+                padding: 30px 25px;
+            }
+
+            h2 {
+                font-size: 32px;
+            }
+
+            .date-box {
+                padding: 18px;
+            }
+
+            .student {
+                padding: 16px 18px;
+            }
+
+        }
+
+
+        /* =========================================
+           MOBILE
+           ========================================= */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                width: 100%;
+                margin: 20px auto;
+                padding: 25px 18px;
+            }
+
+            h2 {
+                font-size: 29px;
+                margin-bottom: 30px;
+            }
+
+            h2::before {
+                width: 48px;
+                height: 2px;
+                margin-bottom: 18px;
+            }
+
+            .date-box {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 17px;
+            }
+
+            .date-box label {
+                margin-right: 0;
+            }
+
+            input[type="date"] {
+                width: 100%;
+            }
+
+            .student {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                padding: 16px;
+            }
+
+            .student-name {
+                font-size: 17px;
+            }
+
+            .attendance-options {
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .attendance-options label {
+                font-size: 13px;
+            }
+
+            button {
+                padding: 13px;
+            }
+
+            .back {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+
+        /* =========================================
+           SMALL MOBILE
+           ========================================= */
+
+        @media (max-width: 380px) {
+
+            body {
+                padding: 15px 10px;
+            }
+
+            .container {
+                padding: 20px 12px;
+                margin: 15px auto;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            .date-box {
+                padding: 14px;
+            }
+
+            .student {
+                padding: 14px 12px;
+            }
+
+            .student-name {
+                font-size: 16px;
+            }
+
+            .attendance-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .attendance-options label {
+                font-size: 13px;
+            }
+
+            button {
+                padding: 12px;
+                font-size: 12px;
+            }
+
+            .back {
+                padding: 11px;
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Mark Attendance</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="date-box">
+            <label><strong>Date:</strong></label>
+
+            <input type="date" name="date" required>
+        </div>
+
+        {% for student in students %}
+
+        <div class="student">
+
+            <span class="student-name">
+                {{ student.name }}
+            </span>
+
+            <div class="attendance-options">
+
+                <label>
+                    <input
+                        type="radio"
+                        name="attendance_{{ student.student_id }}"
+                        value="Present"
+                        required
+                    >
+                    Present
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="attendance_{{ student.student_id }}"
+                        value="Absent"
+                    >
+                    Absent
+                </label>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No students found.</p>
+
+        {% endfor %}
+
+        <br>
+
+        <button type="submit">
+            Save Attendance
+        </button>
+
+    </form>
+
+    <a class="back" href="{% url 'teacher_home' %}">
+        Back
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,504 @@
+API testing means checking whether your API works correctly for different requests and responses.
+
+For example, if you have a Student API:
+
+GET    /api/students/
+POST   /api/students/
+PUT    /api/students/1/
+DELETE /api/students/1/
+
+You can test these APIs using Postman, Thunder Client, or Django's built-in testing tools.
+
+1. Testing with Thunder Client/Postman
+
+Suppose your API is:
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+
+class StudentAPIView(APIView):
+
+    def get(self, request):
+        return Response({
+            "id": 1,
+            "name": "Arun",
+            "age": 23
+        })
+
+URL:
+
+path("students/", StudentAPIView.as_view())
+
+Run Django:
+
+python manage.py runserver
+
+Then in Thunder Client:
+
+GET http://127.0.0.1:8000/students/
+
+You should receive:
+
+{
+    "id": 1,
+    "name": "Arun",
+    "age": 23
+}
+2. Testing POST
+
+Send:
+
+POST http://127.0.0.1:8000/students/
+
+Body → JSON:
+
+{
+    "name": "Rahul",
+    "age": 22
+}
+
+Your API should return something like:
+
+{
+    "id": 2,
+    "name": "Rahul",
+    "age": 22
+}
+3. What should we test?
+
+For an API, commonly test:
+
+Test	What we check
+GET	Data is returned correctly
+POST	New data is created
+PUT	Existing data is updated
+PATCH	Partial update works
+DELETE	Data is deleted
+Validation	Invalid data is rejected
+Authentication	Unauthorized users are blocked
+Permissions	Users can access only allowed resources
+Status codes	Correct HTTP status is returned
+
+For example:
+
+GET successful → 200 OK
+POST successful → 201 Created
+Invalid data → 400 Bad Request
+Not logged in → 401 Unauthorized
+No permission → 403 Forbidden
+Object doesn't exist → 404 Not Found
+
+4. Automated API testing
+
+Instead of manually testing every time with Postman, Django REST Framework provides:
+
+Let's create a complete Django REST Framework automated API test for a Student API, including GET, POST, PUT, DELETE, and validation.
+
+1. Project structure
+myproject/
+│
+├── manage.py
+├── myproject/
+│   ├── settings.py
+│   └── urls.py
+│
+└── students/
+    ├── models.py
+    ├── serializers.py
+    ├── views.py
+    ├── urls.py
+    └── tests.py
+
+2. models.py
+from django.db import models
+
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()
+    course = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
+Run:
+
+python manage.py makemigrations
+python manage.py migrate
+
+3. serializers.py
+from rest_framework import serializers
+from .models import Student
+
+
+class StudentSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Student
+        fields = "__all__"
+
+4. views.py:-
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from .models import Student
+from .serializers import StudentSerializer
+
+
+class StudentAPIView(APIView):
+
+    def get(self, request):
+        students = Student.objects.all()
+        serializer = StudentSerializer(students, many=True)
+
+        return Response(serializer.data)
+
+
+    def post(self, request):
+        serializer = StudentSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+
+            return Response(
+                serializer.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+    def put(self, request, pk):
+        try:
+            student = Student.objects.get(pk=pk)
+        except Student.DoesNotExist:
+            return Response(
+                {"error": "Student not found"},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        serializer = StudentSerializer(
+            student,
+            data=request.data
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+
+            return Response(serializer.data)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+    def delete(self, request, pk):
+        try:
+            student = Student.objects.get(pk=pk)
+        except Student.DoesNotExist:
+            return Response(
+                {"error": "Student not found"},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        student.delete()
+
+        return Response(
+            {"message": "Student deleted"},
+            status=status.HTTP_204_NO_CONTENT
+        )
+        
+5. students/urls.py:-
+
+from django.urls import path
+from .views import StudentAPIView
+
+
+urlpatterns = [
+    path("students/", StudentAPIView.as_view()),
+    path("students/<int:pk>/", StudentAPIView.as_view()),
+]
+
+6. project urls.py:-
+
+from django.contrib import admin
+from django.urls import path, include
+
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("api/", include("students.urls")),
+]
+
+Your endpoints are now:
+
+GET     /api/students/
+POST    /api/students/
+PUT     /api/students/1/
+DELETE  /api/students/1/
+
+7. tests.py:-     (for Automated API Testing)
+
+from rest_framework.test import APITestCase
+from rest_framework import status
+from .models import Student
+
+
+class StudentAPITestCase(APITestCase):
+
+    def setUp(self):
+        self.student = Student.objects.create(
+            name="Arun",
+            age=23,
+            course="Python Full Stack"
+        )
+
+        self.url = "/api/students/"
+
+
+    # GET TEST
+   
+    def test_get_students(self):
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        self.assertEqual(len(response.data), 1)
+
+        self.assertEqual(
+            response.data[0]["name"],
+            "Arun"
+        )
+
+
+   
+    # POST TEST
+
+    def test_create_student(self):
+
+        data = {
+            "name": "Rahul",
+            "age": 22,
+            "course": "Django"
+        }
+
+        response = self.client.post(
+            self.url,
+            data,
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_201_CREATED
+        )
+
+        self.assertEqual(
+            response.data["name"],
+            "Rahul"
+        )
+
+        self.assertEqual(
+            Student.objects.count(),
+            2
+        )
+
+
+    # PUT TEST
+
+    def test_update_student(self):
+
+        url = f"/api/students/{self.student.id}/"
+
+        data = {
+            "name": "Arun Updated",
+            "age": 24,
+            "course": "Django"
+        }
+
+        response = self.client.put(
+            url,
+            data,
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_200_OK
+        )
+
+        self.assertEqual(
+            response.data["name"],
+            "Arun Updated"
+        )
+
+
+    # DELETE TEST
+
+    def test_delete_student(self):
+
+        url = f"/api/students/{self.student.id}/"
+
+        response = self.client.delete(url)
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_204_NO_CONTENT
+        )
+
+        self.assertEqual(
+            Student.objects.count(),
+            0
+        )
+
+
+    # INVALID POST TEST
+
+    def test_invalid_student(self):
+
+        data = {
+            "name": "",
+            "age": 22,
+            "course": "Django"
+        }
+
+        response = self.client.post(
+            self.url,
+            data,
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST
+        )
+
+8. Run the automated tests
+
+You do not need Postman or Thunder Client for these tests.
+
+Run:
+
+python manage.py test
+
+Django automatically finds tests.py and runs the test methods.
+
+You should see something similar to:
+
+Creating test database...
+
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.XXXs
+
+OK
+
+Destroying test database...
+
+The five dots mean:
+
+. GET test
+. POST test
+. PUT test
+. DELETE test
+. Invalid POST test
+
+9. What is actually happening?
+
+When you write:
+
+response = self.client.get("/api/students/")
+
+Django automatically sends a request to your API.
+
+You don't have to manually open:
+
+http://127.0.0.1:8000/api/students/
+
+Then:
+
+self.assertEqual(
+    response.status_code,
+    status.HTTP_200_OK
+)
+
+checks whether the API returned the expected status code.
+
+For POST:
+
+response = self.client.post(
+    "/api/students/",
+    data,
+    format="json"
+)
+
+Django sends the JSON data to your API.
+
+Then:
+
+self.assertEqual(
+    response.status_code,
+    status.HTTP_201_CREATED
+)
+
+checks whether the student was successfully created.
+
+10. Important concept: setUp()
+
+This:
+
+def setUp(self):
+    self.student = Student.objects.create(
+        name="Arun",
+        age=23,
+        course="Python Full Stack"
+    )
+
+runs before every test.
+
+So if you have:
+
+5 tests
+
+Django creates a fresh test student before each test.
+
+The tests use a separate temporary test database, so your normal development database isn't modified.
+
+The overall flow
+                 Django Test
+                     │
+                     ▼
+             Create test database
+                     │
+                     ▼
+                  setUp()
+                     │
+          ┌──────────┼──────────┐
+          ▼          ▼          ▼
+        GET         POST       PUT
+          │          │          │
+          └──────────┼──────────┘
+                     ▼
+                   DELETE
+                     │
+                     ▼
+              Check assertions
+                     │
+                     ▼
+              All tests pass?
+                /          \
+              YES           NO
+               │             │
+              OK          Error details
+               │
+               ▼
+       Destroy test database
